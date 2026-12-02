@@ -1,0 +1,6 @@
+# Contour 保存的本机窗口位置和命令面板历史
+/window-position.yml
+/command-history.yml
+
+# Qt 运行缓存
+/org.contourterminal.Contour/cache/
