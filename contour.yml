@@ -142,7 +142,7 @@ tab_bar_position: Top
 #   Always   = always show the tab strip (default).
 #   Never    = never show the tab strip.
 #   Multiple = show the tab strip only when the window has more than one tab.
-tab_bar_visibility: Multiple
+tab_bar_visibility: Always
 
 
 # When set to true, the in-app graphical settings page is opened read-only and Contour

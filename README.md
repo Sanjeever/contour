@@ -1,6 +1,6 @@
 # Contour 终端配置
 
-Windows 和 macOS 共用一份 [contour.yml](contour.yml)。默认配置方案 `main` 使用 PowerShell 7。打开多个标签时显示标签栏，标签随 PowerShell 的当前目录更新。终端链接在悬停时显示蓝色下划线。
+Windows 和 macOS 共用一份 [contour.yml](contour.yml)。默认配置方案 `main` 使用 PowerShell 7，标签名随当前目录更新。标签栏常驻，点击 `+` 或按 `Ctrl + Shift + T` 即可新建标签页。终端链接在悬停时显示蓝色下划线。
 
 ## 使用配置
 
