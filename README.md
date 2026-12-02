@@ -24,7 +24,7 @@ contour terminal config ./contour.yml
 | Windows | `%LOCALAPPDATA%\contour\contour.yml` |
 | macOS | `~/.config/contour/contour.yml`，设置过 `XDG_CONFIG_HOME` 时使用 `$XDG_CONFIG_HOME/contour/contour.yml` |
 
-配置已开启自动重载。更改 Shell 或启动参数后，新开标签即可使用。运行 `contour font-locator config ./contour.yml profile main` 可以在仓库目录核对实际匹配的字体。
+配置已开启自动重载。更改 Shell 或启动参数后，新开标签即可使用。调整紧凑终端栏的样式或字号后，需要重启 Contour。运行 `contour font-locator config ./contour.yml profile main` 可以在仓库目录核对实际匹配的字体。
 
 ## 记录变更
 

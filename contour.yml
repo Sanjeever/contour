@@ -163,7 +163,7 @@ theme: dark
 #   native   = platform-native GUI chrome (default).
 #   terminal = cell-quantized monospace chrome that reads like a TUI.
 # Takes effect on the next start.
-ui_style: native
+ui_style: terminal
 
 # How the window's own minimize/maximize/close controls are drawn, and which side of
 # the tab bar they sit on (ignore-case). Only applies while the native title bar is
@@ -183,7 +183,7 @@ ui_font_family: ""
 # Font size, in points, the terminal-style chrome is drawn with. 0 inherits the
 # running profile's font size. Ignored while ui_style is native.
 # Takes effect on the next start.
-ui_font_size: 0
+ui_font_size: 11
 
 
 # Whether DEC mode 2027 (grapheme clustering) starts out set.
@@ -984,7 +984,7 @@ profiles:
         # Default color for tabs opened with this profile ('#RRGGBB', or null for no profile color).
         # Layout, user and application colors override this default.
         # Split tabs keep the color of the profile that created the tab.
-        tab_color: null
+        tab_color: '#34465C'
         # Tells Contour how to handle Option-Key events on MacOS.
         # This value is ignored on other platforms.
         #
