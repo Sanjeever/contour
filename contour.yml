@@ -142,7 +142,7 @@ tab_bar_position: Top
 #   Always   = always show the tab strip (default).
 #   Never    = never show the tab strip.
 #   Multiple = show the tab strip only when the window has more than one tab.
-tab_bar_visibility: Always
+tab_bar_visibility: Multiple
 
 
 # When set to true, the in-app graphical settings page is opened read-only and Contour
@@ -388,8 +388,24 @@ profiles:
         # You can override the process to be started inside the terminal.
         # If nothing is specified, the users' default login shell will be used.
         # But you may as well log in to a remote host.
-        shell: 'C:\Program Files\PowerShell\7\pwsh.exe'
-        arguments: ['-NoLogo']
+        shell: pwsh
+        arguments:
+            - -NoLogo
+            - -NoExit
+            - -Command
+            # 用当前目录名作标签标题，保留 PowerShell 配置中的提示符和目录切换回调。
+            - |
+                & {
+                    $setTitle = {
+                        $title = Split-Path -Leaf $PWD.Path
+                        if (!$title) { $title = $PWD.Path }
+                        $Host.UI.RawUI.WindowTitle = $title -replace '\p{Cc}', ''
+                    }
+                    & $setTitle
+                    $hooks = $ExecutionContext.SessionState.InvokeCommand
+                    $handler = [System.EventHandler[System.Management.Automation.LocationChangedEventArgs]]$setTitle
+                    $hooks.LocationChangedAction = [Delegate]::Combine($hooks.LocationChangedAction, $handler)
+                }
         # Sets initial working directory when spawning a new terminal.
         # A leading ~ is expanded to the user's home directory.
         # Default value is the user's home directory.
@@ -756,7 +772,7 @@ profiles:
                 #fallback: none
                 #
                 # To specify a list of fallback fonts, use an array of strings.
-                fallback: ['Microsoft YaHei UI']
+                fallback: ['Noto Sans Mono CJK SC']
 
             # If bold/italic/bold_italic are not explicitly specified, the regular font with
             # the respective weight and slant will be used.
@@ -903,7 +919,7 @@ profiles:
         # dotted-underline, double-underline, curly-underline, dashed-underline, overline,
         # crossed-out, framed, encircle.
         hyperlink_decoration:
-            mode: always
+            mode: hover
             normal: dotted-underline
             hover: underline
 
@@ -993,7 +1009,7 @@ color_schemes:
             # Default foreground text color when bold(/bright) mode is on.
             bright_foreground: '#FFFFFF'
             # Default foreground text color when dim mode is on.
-            dimmed_foreground: '#808080'
+            dimmed_foreground: '#959CAF'
 
         cursor:
             default: '#c8d3f5'
@@ -1002,7 +1018,7 @@ color_schemes:
         # The colours of a link's decoration, at rest and under the pointer.
         hyperlink_decoration:
             normal: '#F0F000'
-            hover: '#FF0000'
+            hover: '#82AAFF'
 
         # Color to pick for vi_mode highlights.
         # The value format is equivalent to how selection colors and alpha contribution is defined.
